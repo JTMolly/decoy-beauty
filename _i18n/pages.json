@@ -43,6 +43,18 @@
     "body.html": {
       "en": true,
       "zh-cn": false
+    },
+    "body-01.html": {
+      "en": false,
+      "zh-cn": false
+    },
+    "body-02.html": {
+      "en": false,
+      "zh-cn": false
+    },
+    "body-03.html": {
+      "en": false,
+      "zh-cn": false
     }
   },
   "meta_en": {
@@ -110,9 +122,9 @@
     },
     "body.html": {
       "title": "Decoy Lab · Skincare Lab · Body Series | DECOY",
-      "description": "Decoy Lab · Skincare Lab · Body Series: from the bones and facial muscles to fascia, get to know the house of the body one layer at a time. Every article comes with its research sources.",
+      "description": "Decoy Lab · Skincare Lab · Body Series: from the bones and facial muscles to fascia, get to know the house of the body one layer at a time. Every article comes with its research sources and simple things you can do at home.",
       "og:title": "Decoy Lab · Skincare Lab · Body Series | DECOY",
-      "og:description": "Get to know the house of the body one layer at a time, with research sources in every article."
+      "og:description": "Get to know the house of the body one layer at a time: three long reads with interactive diagrams and research sources."
     }
   },
   "hold": [],

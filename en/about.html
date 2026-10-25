@@ -351,6 +351,39 @@ footer{background:var(--warm);padding:36px 0 22px;border-top:1px solid var(--lin
 .lb-band::after{content:"";position:absolute;right:22px;bottom:18px;width:34px;height:34px;background:url(img/lab-photo/mark-white.png) center/contain no-repeat;opacity:.8}
 @media(max-width:900px){.lb-band{height:62vw}}
 .lb-band figcaption{position:absolute;left:18px;bottom:14px;z-index:2;font-family:var(--mono,monospace);font-size:10px;letter-spacing:.06em;color:rgba(255,255,255,.88);text-shadow:0 1px 6px rgba(0,0,0,.35)}
+/* 身體部位互動圖 */
+.ba{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
+.ba-figs{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:0 auto;width:100%}
+.ba-fig{position:relative;margin:0}
+.ba-fig svg{display:block;width:100%;height:auto}
+.ba-fig figcaption{margin-top:6px;text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--ink-lt)}
+.ba-rg{fill:#A86878;fill-opacity:0;cursor:pointer;transition:fill-opacity .35s}
+.ba-rg.on{fill-opacity:.32}
+.ba-dot{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;padding:0;border-radius:50%;border:1.5px solid var(--rose);background:rgba(255,255,255,.92);color:var(--rose);font-family:var(--mono);font-size:10px;letter-spacing:0;cursor:pointer;transition:background .25s,color .25s,transform .25s;z-index:2}
+.ba-dot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--rose);opacity:0;animation:baPulse 2.4s ease-out infinite}
+.ba-dot:hover{transform:translate(-50%,-50%) scale(1.08)}
+.ba-dot[aria-pressed="true"]{background:var(--rose);color:#fff}
+.ba-dot[aria-pressed="true"]::after{animation:none;opacity:0}
+@keyframes baPulse{0%{opacity:.55;transform:scale(.85)}70%{opacity:0;transform:scale(1.35)}100%{opacity:0}}
+.ba-hint{font-size:13px;color:var(--ink-lt);line-height:1.8;margin-bottom:14px}
+.ba-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.ba-chips button{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;min-height:40px;border:1px solid var(--rose-pale);background:var(--white);font-family:var(--cjk);font-size:13.5px;color:var(--ink-mid);cursor:pointer;transition:all .25s}
+.ba-chips button b{font-family:var(--mono);font-weight:400;font-size:9.5px;color:var(--rose)}
+.ba-chips button:hover{border-color:var(--rose)}
+.ba-chips button[aria-pressed="true"]{background:var(--rose);border-color:var(--rose);color:#fff}
+.ba-chips button[aria-pressed="true"] b{color:#fff}
+.ba button:focus-visible{outline:2px solid #8B5060;outline-offset:2px}
+.ba-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rose-pale)}
+.ba-item{background:var(--white);padding:22px 22px}
+.ba.live .ba-list{display:block;background:none}
+.ba.live .ba-item{display:none;padding:28px 28px 26px;border:1px solid var(--rose-pale);border-top:3px solid var(--rose);box-shadow:0 22px 46px -34px rgba(139,80,96,.5)}
+.ba.live .ba-item.on{display:block}
+.ba.live .ba-item .rc-area{font-size:20px;font-weight:400;margin-bottom:10px}
+.ba.live .ba-item .rc-desc{font-size:14.5px;color:var(--ink-mid);line-height:1.95}
+html:not(.ba-js) .ba-chips,html:not(.ba-js) .ba-hint{display:none}
+@media(prefers-reduced-motion:reduce){.ba-dot::after{animation:none}.ba-rg,.ba-dot{transition:none}}
+@media(max-width:900px){.ba{grid-template-columns:1fr;gap:26px}}
+@media(max-width:600px){.ba-dot{width:28px;height:28px}.ba-chips button{padding:7px 10px;font-size:13px}.ba-list{grid-template-columns:1fr}.ba.live .ba-item{padding:22px 20px}}
 </style>
 <link rel="canonical" href="https://decoy-beauty.com/en/about.html">
 <!-- i18n:alt --><link rel="alternate" hreflang="zh-Hant" href="https://decoy-beauty.com/about.html"><link rel="alternate" hreflang="en" href="https://decoy-beauty.com/en/about.html"><link rel="alternate" hreflang="zh-Hans" href="https://decoy-beauty.com/zh-cn/about.html"><link rel="alternate" hreflang="x-default" href="https://decoy-beauty.com/about.html"><!-- /i18n:alt -->
@@ -579,9 +612,6 @@ footer{background:var(--warm);padding:36px 0 22px;border-top:1px solid var(--lin
 <!-- SERVICE RANGE -->
 <section class="s-range">
 <div class="container">
-<div class="reveal" style="margin-bottom:48px;">
-<img src="about-body.png" alt="DECOY care services" style="width:100%;max-width:560px;display:block;margin:0 auto;border-radius:2px;">
-</div>
 <div class="reveal">
 <div class="sec-label">Service Areas</div>
 <div class="sec-title">
@@ -591,119 +621,17 @@ footer{background:var(--warm);padding:36px 0 22px;border-top:1px solid var(--lin
 </div>
 <div class="range-intro reveal">
 
-<p>Decoy offers precision delivery for the following areas — MIRROR for the body, LIGHT for the face. Every session is recorded with the help of a non-invasive ultrasound device.</p>
+<p>Decoy arranges care for the following areas around what matters to you — MIRROR for the body, LIGHT for the face. Every session is recorded with the help of an ultrasound device.</p>
 </div>
-<div class="range-grid reveal">
-<div class="range-card">
-<div class="rc-icon">
-<svg viewbox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-<ellipse cx="24" cy="26" rx="10" ry="13" stroke="currentColor" stroke-width="1"></ellipse>
-<path d="M14 26 Q10 24 10 20" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2,2"></path>
-<path d="M34 26 Q38 24 38 20" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2,2"></path>
-<circle cx="24" cy="10" r="1.5" fill="currentColor" opacity="0.4"></circle>
-</svg>
+<div class="ba reveal" id="bodyAreas">
+<div class="ba-figs">
+<figure class="ba-fig"><svg viewbox="0 0 200 500" aria-hidden="true" focusable="false"><defs><lineargradient id="bafg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF1EF"></stop><stop offset=".55" stop-color="#F3DFDF"></stop><stop offset="1" stop-color="#E9CCD0"></stop></lineargradient><clippath id="bafc"><path d="M107,66 C109.5,69.7 106.5,83.2 108,88 C109.5,92.8 112.3,93.2 116,95 C119.7,96.8 125.8,97.5 130,99 C134.2,100.5 138.2,101.5 141,104 C143.8,106.5 145.7,109.3 147,114 C148.3,118.7 148.3,124.3 149,132 C149.7,139.7 150.2,150.3 151,160 C151.8,169.7 152.8,179.7 154,190 C155.2,200.3 156.8,211.7 158,222 C159.2,232.3 160.0,244.0 161,252 C162.0,260.0 163.8,264.0 164,270 C164.2,276.0 163.3,285.3 162,288 C160.7,290.7 157.5,289.3 156,286 C154.5,282.7 154.2,276.3 153,268 C151.8,259.7 150.5,247.7 149,236 C147.5,224.3 145.7,210.7 144,198 C142.3,185.3 140.7,172.3 139,160 C137.3,147.7 135.3,127.7 134,124 C132.7,120.3 131.8,132.0 131,138 C130.2,144.0 130.3,152.0 129,160 C127.7,168.0 124.2,179.7 123,186 C121.8,192.3 121.3,192.3 122,198 C122.7,203.7 125.0,212.0 127,220 C129.0,228.0 132.8,238.0 134,246 C135.2,254.0 135.0,257.3 134,268 C133.0,278.7 130.2,296.3 128,310 C125.8,323.7 122.2,338.3 121,350 C119.8,361.7 121.7,368.3 121,380 C120.3,391.7 118.7,407.0 117,420 C115.3,433.0 111.7,448.7 111,458 C110.3,467.3 113.8,472.0 113,476 C112.2,480.0 107.7,483.0 106,482 C104.3,481.0 103.3,478.7 103,470 C102.7,461.3 104.0,448.0 104,430 C104.0,412.0 103.0,380.3 103,362 C103.0,343.7 104.3,333.0 104,320 C103.7,307.0 101.8,290.0 101,284 C100.2,278.0 99.8,278.0 99,284 C98.2,290.0 96.3,307.0 96,320 C95.7,333.0 97.0,343.7 97,362 C97.0,380.3 96.0,412.0 96,430 C96.0,448.0 97.3,461.3 97,470 C96.7,478.7 95.7,481.0 94,482 C92.3,483.0 87.8,480.0 87,476 C86.2,472.0 89.7,467.3 89,458 C88.3,448.7 84.7,433.0 83,420 C81.3,407.0 79.7,391.7 79,380 C78.3,368.3 80.2,361.7 79,350 C77.8,338.3 74.2,323.7 72,310 C69.8,296.3 67.0,278.7 66,268 C65.0,257.3 64.8,254.0 66,246 C67.2,238.0 71.0,228.0 73,220 C75.0,212.0 77.3,203.7 78,198 C78.7,192.3 78.2,192.3 77,186 C75.8,179.7 72.3,168.0 71,160 C69.7,152.0 69.8,144.0 69,138 C68.2,132.0 67.3,120.3 66,124 C64.7,127.7 62.7,147.7 61,160 C59.3,172.3 57.7,185.3 56,198 C54.3,210.7 52.5,224.3 51,236 C49.5,247.7 48.2,259.7 47,268 C45.8,276.3 45.5,282.7 44,286 C42.5,289.3 39.3,290.7 38,288 C36.7,285.3 35.8,276.0 36,270 C36.2,264.0 38.0,260.0 39,252 C40.0,244.0 40.8,232.3 42,222 C43.2,211.7 44.8,200.3 46,190 C47.2,179.7 48.2,169.7 49,160 C49.8,150.3 50.3,139.7 51,132 C51.7,124.3 51.7,118.7 53,114 C54.3,109.3 56.2,106.5 59,104 C61.8,101.5 65.8,100.5 70,99 C74.2,97.5 80.3,96.8 84,95 C87.7,93.2 90.5,92.8 92,88 C93.5,83.2 90.5,69.7 93,66 C95.5,62.3 104.5,62.3 107,66 Z"></path><path d="M100,21 C111,21 119,31 119,46 C119,61 110,71 100,71 C90,71 81,61 81,46 C81,31 89,21 100,21 Z"></path></clippath><filter id="bafs" x="-30%" y="-10%" width="160%" height="120%"><fedropshadow dx="3" dy="8" stddeviation="7" flood-color="#8B5060" flood-opacity=".16"></fedropshadow></filter></defs><ellipse cx="100" cy="489" rx="38" ry="5" fill="#8B5060" opacity=".10"></ellipse><g filter="url(#bafs)"><path d="M107,66 C109.5,69.7 106.5,83.2 108,88 C109.5,92.8 112.3,93.2 116,95 C119.7,96.8 125.8,97.5 130,99 C134.2,100.5 138.2,101.5 141,104 C143.8,106.5 145.7,109.3 147,114 C148.3,118.7 148.3,124.3 149,132 C149.7,139.7 150.2,150.3 151,160 C151.8,169.7 152.8,179.7 154,190 C155.2,200.3 156.8,211.7 158,222 C159.2,232.3 160.0,244.0 161,252 C162.0,260.0 163.8,264.0 164,270 C164.2,276.0 163.3,285.3 162,288 C160.7,290.7 157.5,289.3 156,286 C154.5,282.7 154.2,276.3 153,268 C151.8,259.7 150.5,247.7 149,236 C147.5,224.3 145.7,210.7 144,198 C142.3,185.3 140.7,172.3 139,160 C137.3,147.7 135.3,127.7 134,124 C132.7,120.3 131.8,132.0 131,138 C130.2,144.0 130.3,152.0 129,160 C127.7,168.0 124.2,179.7 123,186 C121.8,192.3 121.3,192.3 122,198 C122.7,203.7 125.0,212.0 127,220 C129.0,228.0 132.8,238.0 134,246 C135.2,254.0 135.0,257.3 134,268 C133.0,278.7 130.2,296.3 128,310 C125.8,323.7 122.2,338.3 121,350 C119.8,361.7 121.7,368.3 121,380 C120.3,391.7 118.7,407.0 117,420 C115.3,433.0 111.7,448.7 111,458 C110.3,467.3 113.8,472.0 113,476 C112.2,480.0 107.7,483.0 106,482 C104.3,481.0 103.3,478.7 103,470 C102.7,461.3 104.0,448.0 104,430 C104.0,412.0 103.0,380.3 103,362 C103.0,343.7 104.3,333.0 104,320 C103.7,307.0 101.8,290.0 101,284 C100.2,278.0 99.8,278.0 99,284 C98.2,290.0 96.3,307.0 96,320 C95.7,333.0 97.0,343.7 97,362 C97.0,380.3 96.0,412.0 96,430 C96.0,448.0 97.3,461.3 97,470 C96.7,478.7 95.7,481.0 94,482 C92.3,483.0 87.8,480.0 87,476 C86.2,472.0 89.7,467.3 89,458 C88.3,448.7 84.7,433.0 83,420 C81.3,407.0 79.7,391.7 79,380 C78.3,368.3 80.2,361.7 79,350 C77.8,338.3 74.2,323.7 72,310 C69.8,296.3 67.0,278.7 66,268 C65.0,257.3 64.8,254.0 66,246 C67.2,238.0 71.0,228.0 73,220 C75.0,212.0 77.3,203.7 78,198 C78.7,192.3 78.2,192.3 77,186 C75.8,179.7 72.3,168.0 71,160 C69.7,152.0 69.8,144.0 69,138 C68.2,132.0 67.3,120.3 66,124 C64.7,127.7 62.7,147.7 61,160 C59.3,172.3 57.7,185.3 56,198 C54.3,210.7 52.5,224.3 51,236 C49.5,247.7 48.2,259.7 47,268 C45.8,276.3 45.5,282.7 44,286 C42.5,289.3 39.3,290.7 38,288 C36.7,285.3 35.8,276.0 36,270 C36.2,264.0 38.0,260.0 39,252 C40.0,244.0 40.8,232.3 42,222 C43.2,211.7 44.8,200.3 46,190 C47.2,179.7 48.2,169.7 49,160 C49.8,150.3 50.3,139.7 51,132 C51.7,124.3 51.7,118.7 53,114 C54.3,109.3 56.2,106.5 59,104 C61.8,101.5 65.8,100.5 70,99 C74.2,97.5 80.3,96.8 84,95 C87.7,93.2 90.5,92.8 92,88 C93.5,83.2 90.5,69.7 93,66 C95.5,62.3 104.5,62.3 107,66 Z" fill="url(#bafg)"></path><path d="M100,21 C111,21 119,31 119,46 C119,61 110,71 100,71 C90,71 81,61 81,46 C81,31 89,21 100,21 Z" fill="url(#bafg)"></path></g><path d="M107,66 C109.5,69.7 106.5,83.2 108,88 C109.5,92.8 112.3,93.2 116,95 C119.7,96.8 125.8,97.5 130,99 C134.2,100.5 138.2,101.5 141,104 C143.8,106.5 145.7,109.3 147,114 C148.3,118.7 148.3,124.3 149,132 C149.7,139.7 150.2,150.3 151,160 C151.8,169.7 152.8,179.7 154,190 C155.2,200.3 156.8,211.7 158,222 C159.2,232.3 160.0,244.0 161,252 C162.0,260.0 163.8,264.0 164,270 C164.2,276.0 163.3,285.3 162,288 C160.7,290.7 157.5,289.3 156,286 C154.5,282.7 154.2,276.3 153,268 C151.8,259.7 150.5,247.7 149,236 C147.5,224.3 145.7,210.7 144,198 C142.3,185.3 140.7,172.3 139,160 C137.3,147.7 135.3,127.7 134,124 C132.7,120.3 131.8,132.0 131,138 C130.2,144.0 130.3,152.0 129,160 C127.7,168.0 124.2,179.7 123,186 C121.8,192.3 121.3,192.3 122,198 C122.7,203.7 125.0,212.0 127,220 C129.0,228.0 132.8,238.0 134,246 C135.2,254.0 135.0,257.3 134,268 C133.0,278.7 130.2,296.3 128,310 C125.8,323.7 122.2,338.3 121,350 C119.8,361.7 121.7,368.3 121,380 C120.3,391.7 118.7,407.0 117,420 C115.3,433.0 111.7,448.7 111,458 C110.3,467.3 113.8,472.0 113,476 C112.2,480.0 107.7,483.0 106,482 C104.3,481.0 103.3,478.7 103,470 C102.7,461.3 104.0,448.0 104,430 C104.0,412.0 103.0,380.3 103,362 C103.0,343.7 104.3,333.0 104,320 C103.7,307.0 101.8,290.0 101,284 C100.2,278.0 99.8,278.0 99,284 C98.2,290.0 96.3,307.0 96,320 C95.7,333.0 97.0,343.7 97,362 C97.0,380.3 96.0,412.0 96,430 C96.0,448.0 97.3,461.3 97,470 C96.7,478.7 95.7,481.0 94,482 C92.3,483.0 87.8,480.0 87,476 C86.2,472.0 89.7,467.3 89,458 C88.3,448.7 84.7,433.0 83,420 C81.3,407.0 79.7,391.7 79,380 C78.3,368.3 80.2,361.7 79,350 C77.8,338.3 74.2,323.7 72,310 C69.8,296.3 67.0,278.7 66,268 C65.0,257.3 64.8,254.0 66,246 C67.2,238.0 71.0,228.0 73,220 C75.0,212.0 77.3,203.7 78,198 C78.7,192.3 78.2,192.3 77,186 C75.8,179.7 72.3,168.0 71,160 C69.7,152.0 69.8,144.0 69,138 C68.2,132.0 67.3,120.3 66,124 C64.7,127.7 62.7,147.7 61,160 C59.3,172.3 57.7,185.3 56,198 C54.3,210.7 52.5,224.3 51,236 C49.5,247.7 48.2,259.7 47,268 C45.8,276.3 45.5,282.7 44,286 C42.5,289.3 39.3,290.7 38,288 C36.7,285.3 35.8,276.0 36,270 C36.2,264.0 38.0,260.0 39,252 C40.0,244.0 40.8,232.3 42,222 C43.2,211.7 44.8,200.3 46,190 C47.2,179.7 48.2,169.7 49,160 C49.8,150.3 50.3,139.7 51,132 C51.7,124.3 51.7,118.7 53,114 C54.3,109.3 56.2,106.5 59,104 C61.8,101.5 65.8,100.5 70,99 C74.2,97.5 80.3,96.8 84,95 C87.7,93.2 90.5,92.8 92,88 C93.5,83.2 90.5,69.7 93,66 C95.5,62.3 104.5,62.3 107,66 Z" fill="none" stroke="#D9B5BA" stroke-width="1"></path><path d="M100,21 C111,21 119,31 119,46 C119,61 110,71 100,71 C90,71 81,61 81,46 C81,31 89,21 100,21 Z" fill="none" stroke="#D9B5BA" stroke-width="1"></path><path d="M81,44 C80,28 89,19 100,19 C112,19 121,28 119,44 C115,34 108,29 100,29 C92,29 85,34 81,44 Z" fill="#B98A8F"></path><path d="M90,100 Q78,101 66,106 M110,100 Q122,101 134,106" fill="none" stroke="#C4959F" stroke-width=".9" opacity=".7"></path><path d="M100,170 L100,174" stroke="#C4959F" stroke-width="1.2" stroke-linecap="round" opacity=".6"></path><g clip-path="url(#bafc)"><g class="ba-rg" data-area="face"><ellipse cx="100" cy="46" rx="20" ry="26"></ellipse></g><g class="ba-rg" data-area="jawneck"><rect x="84" y="58" width="32" height="40"></rect></g><g class="ba-rg" data-area="arms"><rect x="134" y="104" width="38" height="100"></rect><rect x="28" y="104" width="38" height="100"></rect></g><g class="ba-rg" data-area="abdomen"><ellipse cx="100" cy="214" rx="20" ry="27"></ellipse></g><g class="ba-rg" data-area="flanks"><ellipse cx="123" cy="204" rx="10" ry="24"></ellipse><ellipse cx="77" cy="204" rx="10" ry="24"></ellipse></g><g class="ba-rg" data-area="thighs"><rect x="60" y="272" width="80" height="80"></rect></g></g></svg><button type="button" class="ba-dot" data-area="abdomen" aria-pressed="false" style="left:50.0%;top:42.8%" aria-label="01 Abdomen">01</button><button type="button" class="ba-dot" data-area="arms" aria-pressed="false" style="left:74.0%;top:30.4%" aria-label="03 Arms">03</button><button type="button" class="ba-dot" data-area="thighs" aria-pressed="false" style="left:58.5%;top:63.6%" aria-label="04 Thighs">04</button><button type="button" class="ba-dot" data-area="jawneck" aria-pressed="false" style="left:50.0%;top:17.2%" aria-label="07 Jaw &amp; Neck">07</button><button type="button" class="ba-dot" data-area="face" aria-pressed="false" style="left:50.0%;top:8.0%" aria-label="08 Facial Hydration · Glow">08</button><figcaption><span>Front</span></figcaption></figure>
+<figure class="ba-fig"><svg viewbox="0 0 200 500" aria-hidden="true" focusable="false"><defs><lineargradient id="babg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF1EF"></stop><stop offset=".55" stop-color="#F3DFDF"></stop><stop offset="1" stop-color="#E9CCD0"></stop></lineargradient><clippath id="babc"><path d="M107,66 C109.5,69.7 106.5,83.2 108,88 C109.5,92.8 112.3,93.2 116,95 C119.7,96.8 125.8,97.5 130,99 C134.2,100.5 138.2,101.5 141,104 C143.8,106.5 145.7,109.3 147,114 C148.3,118.7 148.3,124.3 149,132 C149.7,139.7 150.2,150.3 151,160 C151.8,169.7 152.8,179.7 154,190 C155.2,200.3 156.8,211.7 158,222 C159.2,232.3 160.0,244.0 161,252 C162.0,260.0 163.8,264.0 164,270 C164.2,276.0 163.3,285.3 162,288 C160.7,290.7 157.5,289.3 156,286 C154.5,282.7 154.2,276.3 153,268 C151.8,259.7 150.5,247.7 149,236 C147.5,224.3 145.7,210.7 144,198 C142.3,185.3 140.7,172.3 139,160 C137.3,147.7 135.3,127.7 134,124 C132.7,120.3 131.8,132.0 131,138 C130.2,144.0 130.3,152.0 129,160 C127.7,168.0 124.2,179.7 123,186 C121.8,192.3 121.3,192.3 122,198 C122.7,203.7 125.0,212.0 127,220 C129.0,228.0 132.8,238.0 134,246 C135.2,254.0 135.0,257.3 134,268 C133.0,278.7 130.2,296.3 128,310 C125.8,323.7 122.2,338.3 121,350 C119.8,361.7 121.7,368.3 121,380 C120.3,391.7 118.7,407.0 117,420 C115.3,433.0 111.7,448.7 111,458 C110.3,467.3 113.8,472.0 113,476 C112.2,480.0 107.7,483.0 106,482 C104.3,481.0 103.3,478.7 103,470 C102.7,461.3 104.0,448.0 104,430 C104.0,412.0 103.0,380.3 103,362 C103.0,343.7 104.3,333.0 104,320 C103.7,307.0 101.8,290.0 101,284 C100.2,278.0 99.8,278.0 99,284 C98.2,290.0 96.3,307.0 96,320 C95.7,333.0 97.0,343.7 97,362 C97.0,380.3 96.0,412.0 96,430 C96.0,448.0 97.3,461.3 97,470 C96.7,478.7 95.7,481.0 94,482 C92.3,483.0 87.8,480.0 87,476 C86.2,472.0 89.7,467.3 89,458 C88.3,448.7 84.7,433.0 83,420 C81.3,407.0 79.7,391.7 79,380 C78.3,368.3 80.2,361.7 79,350 C77.8,338.3 74.2,323.7 72,310 C69.8,296.3 67.0,278.7 66,268 C65.0,257.3 64.8,254.0 66,246 C67.2,238.0 71.0,228.0 73,220 C75.0,212.0 77.3,203.7 78,198 C78.7,192.3 78.2,192.3 77,186 C75.8,179.7 72.3,168.0 71,160 C69.7,152.0 69.8,144.0 69,138 C68.2,132.0 67.3,120.3 66,124 C64.7,127.7 62.7,147.7 61,160 C59.3,172.3 57.7,185.3 56,198 C54.3,210.7 52.5,224.3 51,236 C49.5,247.7 48.2,259.7 47,268 C45.8,276.3 45.5,282.7 44,286 C42.5,289.3 39.3,290.7 38,288 C36.7,285.3 35.8,276.0 36,270 C36.2,264.0 38.0,260.0 39,252 C40.0,244.0 40.8,232.3 42,222 C43.2,211.7 44.8,200.3 46,190 C47.2,179.7 48.2,169.7 49,160 C49.8,150.3 50.3,139.7 51,132 C51.7,124.3 51.7,118.7 53,114 C54.3,109.3 56.2,106.5 59,104 C61.8,101.5 65.8,100.5 70,99 C74.2,97.5 80.3,96.8 84,95 C87.7,93.2 90.5,92.8 92,88 C93.5,83.2 90.5,69.7 93,66 C95.5,62.3 104.5,62.3 107,66 Z"></path><path d="M100,21 C111,21 119,31 119,46 C119,61 110,71 100,71 C90,71 81,61 81,46 C81,31 89,21 100,21 Z"></path></clippath><filter id="babs" x="-30%" y="-10%" width="160%" height="120%"><fedropshadow dx="3" dy="8" stddeviation="7" flood-color="#8B5060" flood-opacity=".16"></fedropshadow></filter></defs><ellipse cx="100" cy="489" rx="38" ry="5" fill="#8B5060" opacity=".10"></ellipse><g filter="url(#babs)"><path d="M107,66 C109.5,69.7 106.5,83.2 108,88 C109.5,92.8 112.3,93.2 116,95 C119.7,96.8 125.8,97.5 130,99 C134.2,100.5 138.2,101.5 141,104 C143.8,106.5 145.7,109.3 147,114 C148.3,118.7 148.3,124.3 149,132 C149.7,139.7 150.2,150.3 151,160 C151.8,169.7 152.8,179.7 154,190 C155.2,200.3 156.8,211.7 158,222 C159.2,232.3 160.0,244.0 161,252 C162.0,260.0 163.8,264.0 164,270 C164.2,276.0 163.3,285.3 162,288 C160.7,290.7 157.5,289.3 156,286 C154.5,282.7 154.2,276.3 153,268 C151.8,259.7 150.5,247.7 149,236 C147.5,224.3 145.7,210.7 144,198 C142.3,185.3 140.7,172.3 139,160 C137.3,147.7 135.3,127.7 134,124 C132.7,120.3 131.8,132.0 131,138 C130.2,144.0 130.3,152.0 129,160 C127.7,168.0 124.2,179.7 123,186 C121.8,192.3 121.3,192.3 122,198 C122.7,203.7 125.0,212.0 127,220 C129.0,228.0 132.8,238.0 134,246 C135.2,254.0 135.0,257.3 134,268 C133.0,278.7 130.2,296.3 128,310 C125.8,323.7 122.2,338.3 121,350 C119.8,361.7 121.7,368.3 121,380 C120.3,391.7 118.7,407.0 117,420 C115.3,433.0 111.7,448.7 111,458 C110.3,467.3 113.8,472.0 113,476 C112.2,480.0 107.7,483.0 106,482 C104.3,481.0 103.3,478.7 103,470 C102.7,461.3 104.0,448.0 104,430 C104.0,412.0 103.0,380.3 103,362 C103.0,343.7 104.3,333.0 104,320 C103.7,307.0 101.8,290.0 101,284 C100.2,278.0 99.8,278.0 99,284 C98.2,290.0 96.3,307.0 96,320 C95.7,333.0 97.0,343.7 97,362 C97.0,380.3 96.0,412.0 96,430 C96.0,448.0 97.3,461.3 97,470 C96.7,478.7 95.7,481.0 94,482 C92.3,483.0 87.8,480.0 87,476 C86.2,472.0 89.7,467.3 89,458 C88.3,448.7 84.7,433.0 83,420 C81.3,407.0 79.7,391.7 79,380 C78.3,368.3 80.2,361.7 79,350 C77.8,338.3 74.2,323.7 72,310 C69.8,296.3 67.0,278.7 66,268 C65.0,257.3 64.8,254.0 66,246 C67.2,238.0 71.0,228.0 73,220 C75.0,212.0 77.3,203.7 78,198 C78.7,192.3 78.2,192.3 77,186 C75.8,179.7 72.3,168.0 71,160 C69.7,152.0 69.8,144.0 69,138 C68.2,132.0 67.3,120.3 66,124 C64.7,127.7 62.7,147.7 61,160 C59.3,172.3 57.7,185.3 56,198 C54.3,210.7 52.5,224.3 51,236 C49.5,247.7 48.2,259.7 47,268 C45.8,276.3 45.5,282.7 44,286 C42.5,289.3 39.3,290.7 38,288 C36.7,285.3 35.8,276.0 36,270 C36.2,264.0 38.0,260.0 39,252 C40.0,244.0 40.8,232.3 42,222 C43.2,211.7 44.8,200.3 46,190 C47.2,179.7 48.2,169.7 49,160 C49.8,150.3 50.3,139.7 51,132 C51.7,124.3 51.7,118.7 53,114 C54.3,109.3 56.2,106.5 59,104 C61.8,101.5 65.8,100.5 70,99 C74.2,97.5 80.3,96.8 84,95 C87.7,93.2 90.5,92.8 92,88 C93.5,83.2 90.5,69.7 93,66 C95.5,62.3 104.5,62.3 107,66 Z" fill="url(#babg)"></path><path d="M100,21 C111,21 119,31 119,46 C119,61 110,71 100,71 C90,71 81,61 81,46 C81,31 89,21 100,21 Z" fill="url(#babg)"></path></g><path d="M107,66 C109.5,69.7 106.5,83.2 108,88 C109.5,92.8 112.3,93.2 116,95 C119.7,96.8 125.8,97.5 130,99 C134.2,100.5 138.2,101.5 141,104 C143.8,106.5 145.7,109.3 147,114 C148.3,118.7 148.3,124.3 149,132 C149.7,139.7 150.2,150.3 151,160 C151.8,169.7 152.8,179.7 154,190 C155.2,200.3 156.8,211.7 158,222 C159.2,232.3 160.0,244.0 161,252 C162.0,260.0 163.8,264.0 164,270 C164.2,276.0 163.3,285.3 162,288 C160.7,290.7 157.5,289.3 156,286 C154.5,282.7 154.2,276.3 153,268 C151.8,259.7 150.5,247.7 149,236 C147.5,224.3 145.7,210.7 144,198 C142.3,185.3 140.7,172.3 139,160 C137.3,147.7 135.3,127.7 134,124 C132.7,120.3 131.8,132.0 131,138 C130.2,144.0 130.3,152.0 129,160 C127.7,168.0 124.2,179.7 123,186 C121.8,192.3 121.3,192.3 122,198 C122.7,203.7 125.0,212.0 127,220 C129.0,228.0 132.8,238.0 134,246 C135.2,254.0 135.0,257.3 134,268 C133.0,278.7 130.2,296.3 128,310 C125.8,323.7 122.2,338.3 121,350 C119.8,361.7 121.7,368.3 121,380 C120.3,391.7 118.7,407.0 117,420 C115.3,433.0 111.7,448.7 111,458 C110.3,467.3 113.8,472.0 113,476 C112.2,480.0 107.7,483.0 106,482 C104.3,481.0 103.3,478.7 103,470 C102.7,461.3 104.0,448.0 104,430 C104.0,412.0 103.0,380.3 103,362 C103.0,343.7 104.3,333.0 104,320 C103.7,307.0 101.8,290.0 101,284 C100.2,278.0 99.8,278.0 99,284 C98.2,290.0 96.3,307.0 96,320 C95.7,333.0 97.0,343.7 97,362 C97.0,380.3 96.0,412.0 96,430 C96.0,448.0 97.3,461.3 97,470 C96.7,478.7 95.7,481.0 94,482 C92.3,483.0 87.8,480.0 87,476 C86.2,472.0 89.7,467.3 89,458 C88.3,448.7 84.7,433.0 83,420 C81.3,407.0 79.7,391.7 79,380 C78.3,368.3 80.2,361.7 79,350 C77.8,338.3 74.2,323.7 72,310 C69.8,296.3 67.0,278.7 66,268 C65.0,257.3 64.8,254.0 66,246 C67.2,238.0 71.0,228.0 73,220 C75.0,212.0 77.3,203.7 78,198 C78.7,192.3 78.2,192.3 77,186 C75.8,179.7 72.3,168.0 71,160 C69.7,152.0 69.8,144.0 69,138 C68.2,132.0 67.3,120.3 66,124 C64.7,127.7 62.7,147.7 61,160 C59.3,172.3 57.7,185.3 56,198 C54.3,210.7 52.5,224.3 51,236 C49.5,247.7 48.2,259.7 47,268 C45.8,276.3 45.5,282.7 44,286 C42.5,289.3 39.3,290.7 38,288 C36.7,285.3 35.8,276.0 36,270 C36.2,264.0 38.0,260.0 39,252 C40.0,244.0 40.8,232.3 42,222 C43.2,211.7 44.8,200.3 46,190 C47.2,179.7 48.2,169.7 49,160 C49.8,150.3 50.3,139.7 51,132 C51.7,124.3 51.7,118.7 53,114 C54.3,109.3 56.2,106.5 59,104 C61.8,101.5 65.8,100.5 70,99 C74.2,97.5 80.3,96.8 84,95 C87.7,93.2 90.5,92.8 92,88 C93.5,83.2 90.5,69.7 93,66 C95.5,62.3 104.5,62.3 107,66 Z" fill="none" stroke="#D9B5BA" stroke-width="1"></path><path d="M100,21 C111,21 119,31 119,46 C119,61 110,71 100,71 C90,71 81,61 81,46 C81,31 89,21 100,21 Z" fill="none" stroke="#D9B5BA" stroke-width="1"></path><path d="M81,46 C80,28 89,19 100,19 C112,19 121,28 119,46 C118,58 112,66 100,67 C88,66 82,58 81,46 Z" fill="#B98A8F"></path><circle cx="100" cy="20" r="8.5" fill="#A97B80"></circle><path d="M100,96 C99,130 101,160 100,196" fill="none" stroke="#C4959F" stroke-width=".9" opacity=".7"></path><path d="M80,118 Q86,132 94,134 M120,118 Q114,132 106,134" fill="none" stroke="#C4959F" stroke-width=".9" opacity=".6"></path><path d="M100,252 L100,276" stroke="#C4959F" stroke-width=".8" opacity=".5"></path><g clip-path="url(#babc)"><g class="ba-rg" data-area="arms"><rect x="134" y="104" width="38" height="100"></rect><rect x="28" y="104" width="38" height="100"></rect></g><g class="ba-rg" data-area="flanks"><ellipse cx="123" cy="204" rx="10" ry="24"></ellipse><ellipse cx="77" cy="204" rx="10" ry="24"></ellipse></g><g class="ba-rg" data-area="thighs"><rect x="60" y="272" width="80" height="80"></rect></g><g class="ba-rg" data-area="glutes"><ellipse cx="100" cy="250" rx="35" ry="24"></ellipse></g><g class="ba-rg" data-area="back"><rect x="68" y="98" width="64" height="96"></rect></g></g></svg><button type="button" class="ba-dot" data-area="flanks" aria-pressed="false" style="left:62.0%;top:40.6%" aria-label="02 Flanks">02</button><button type="button" class="ba-dot" data-area="glutes" aria-pressed="false" style="left:50.0%;top:50.4%" aria-label="05 Glutes">05</button><button type="button" class="ba-dot" data-area="back" aria-pressed="false" style="left:50.0%;top:29.2%" aria-label="06 Back">06</button><figcaption><span>Back</span></figcaption></figure>
 </div>
-<span class="rc-num">01</span>
-<div class="rc-area"><span>Abdomen</span></div>
-
-<div class="rc-desc">The skin of the waist and abdomen — often overlooked, and worth caring for gently.</div>
-</div>
-<div class="range-card">
-<div class="rc-icon">
-<svg viewbox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M16 14 Q10 20 10 28 Q10 36 16 40" stroke="currentColor" stroke-width="1"></path>
-<path d="M32 14 Q38 20 38 28 Q38 36 32 40" stroke="currentColor" stroke-width="1"></path>
-<path d="M16 26 Q24 22 32 26" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2,2"></path>
-<path d="M16 30 Q24 34 32 30" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2,2"></path>
-</svg>
-</div>
-<span class="rc-num">02</span>
-<div class="rc-area"><span>Flanks</span></div>
-
-<div class="rc-desc">The side waist defines your profile's proportion and flow.</div>
-</div>
-<div class="range-card">
-<div class="rc-icon">
-<svg viewbox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M20 12 L16 28 L20 36" stroke="currentColor" stroke-width="1"></path>
-<path d="M28 12 L32 28 L28 36" stroke="currentColor" stroke-width="1"></path>
-<ellipse cx="24" cy="12" rx="4" ry="3" stroke="currentColor" stroke-width="0.8" opacity="0.5"></ellipse>
-<path d="M16 20 Q12 22 11 26" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2,2"></path>
-<path d="M32 20 Q36 22 37 26" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2,2"></path>
-</svg>
-</div>
-<span class="rc-num">03</span>
-<div class="rc-area"><span>Arms</span></div>
-
-<div class="rc-desc">The inner upper arm has thinner skin — a place many people would like to feel firmer.</div>
-</div>
-<div class="range-card">
-<div class="rc-icon">
-<svg viewbox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M18 14 Q16 22 16 32 Q16 38 18 42" stroke="currentColor" stroke-width="1"></path>
-<path d="M30 14 Q32 22 32 32 Q32 38 30 42" stroke="currentColor" stroke-width="1"></path>
-<path d="M18 24 Q24 20 30 24" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2,2"></path>
-<path d="M16 34 Q24 38 32 34" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2,2"></path>
-</svg>
-</div>
-<span class="rc-num">04</span>
-<div class="rc-area"><span>Thighs</span></div>
-
-<div class="rc-desc">Inner and outer thigh contours shape the visual proportion of the lower body.</div>
-</div>
-<div class="range-card">
-<div class="rc-icon">
-<svg viewbox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M16 20 Q14 28 18 34 Q22 40 24 40 Q26 40 30 34 Q34 28 32 20" stroke="currentColor" stroke-width="1"></path>
-<path d="M18 22 Q24 18 30 22" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2,2"></path>
-<circle cx="24" cy="16" r="1.5" fill="currentColor" opacity="0.3"></circle>
-</svg>
-</div>
-<span class="rc-num">05</span>
-<div class="rc-area"><span>Glutes</span></div>
-
-<div class="rc-desc">Shape and firmness of the glutes — a key anchor of your overall lines.</div>
-</div>
-<div class="range-card">
-<div class="rc-icon">
-<svg viewbox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M18 10 Q14 18 14 28 Q14 36 18 42" stroke="currentColor" stroke-width="1"></path>
-<path d="M30 10 Q34 18 34 28 Q34 36 30 42" stroke="currentColor" stroke-width="1"></path>
-<path d="M18 18 Q24 14 30 18" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2,2"></path>
-<path d="M18 28 Q24 32 30 28" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2,2"></path>
-</svg>
-</div>
-<span class="rc-num">06</span>
-<div class="rc-area"><span>Back</span></div>
-
-<div class="rc-desc">The back is often forgotten, yet it's where elegance shows most clearly in how you carry yourself.</div>
-</div>
-<div class="range-card range-card-wide">
-<div class="rc-icon">
-<svg viewbox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-<circle cx="24" cy="20" r="10" stroke="currentColor" stroke-width="1"></circle>
-<path d="M16 28 Q20 34 24 35 Q28 34 32 28" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2,2"></path>
-<path d="M18 32 Q24 38 30 32" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2,2"></path>
-</svg>
-</div>
-<span class="rc-num">07</span>
-<div class="rc-area"><span>Jaw &amp; Neck</span></div>
-
-<div class="rc-desc">Care for firmness from the jaw to the neck, so the lines look softer and smoother. (Subject to individual assessment at consultation.)</div>
-</div>
-<div class="range-card range-card-wide">
-<div class="rc-icon">
-<svg viewbox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-<circle cx="24" cy="16" r="8" stroke="currentColor" stroke-width="1"></circle>
-<path d="M14 26 Q24 32 34 26" stroke="currentColor" stroke-width="1"></path>
-<path d="M16 30 Q24 36 32 30" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2,2"></path>
-<path d="M18 34 Q24 38 30 34" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2,2"></path>
-</svg>
-</div>
-<span class="rc-num">08</span>
-<div class="rc-area"><span>Facial Hydration · Glow</span></div>
-
-<div class="rc-desc">LIGHT precision facial delivery: hydration and elasticity for dewy, luminous skin. (Subject to individual assessment at consultation.)</div>
+<div class="ba-side">
+<p class="ba-hint"><span>Tap a dot on the figure, or an area below, to see each one.</span></p>
+<div class="ba-chips" role="group" aria-label="Choose an area"><button type="button" data-area="abdomen" aria-pressed="false"><b>01</b><span>Abdomen</span></button><button type="button" data-area="flanks" aria-pressed="false"><b>02</b><span>Flanks</span></button><button type="button" data-area="arms" aria-pressed="false"><b>03</b><span>Arms</span></button><button type="button" data-area="thighs" aria-pressed="false"><b>04</b><span>Thighs</span></button><button type="button" data-area="glutes" aria-pressed="false"><b>05</b><span>Glutes</span></button><button type="button" data-area="back" aria-pressed="false"><b>06</b><span>Back</span></button><button type="button" data-area="jawneck" aria-pressed="false"><b>07</b><span>Jaw &amp; Neck</span></button><button type="button" data-area="face" aria-pressed="false"><b>08</b><span>Facial Hydration · Glow</span></button></div>
+<ol class="ba-list" aria-live="polite"><li class="ba-item" data-area="abdomen"><span class="rc-num">01</span><div class="rc-area"><span>Abdomen</span></div><div class="rc-desc">The skin of the waist and abdomen — often overlooked, and worth caring for gently.</div></li><li class="ba-item" data-area="flanks"><span class="rc-num">02</span><div class="rc-area"><span>Flanks</span></div><div class="rc-desc">The side waist defines your profile's proportion and flow.</div></li><li class="ba-item" data-area="arms"><span class="rc-num">03</span><div class="rc-area"><span>Arms</span></div><div class="rc-desc">The inner upper arm has thinner skin — a place many people care about, and often overlook.</div></li><li class="ba-item" data-area="thighs"><span class="rc-num">04</span><div class="rc-area"><span>Thighs</span></div><div class="rc-desc">Inner and outer thigh contours shape the visual proportion of the lower body.</div></li><li class="ba-item" data-area="glutes"><span class="rc-num">05</span><div class="rc-area"><span>Glutes</span></div><div class="rc-desc">The line of the glutes — a key anchor of your overall proportion.</div></li><li class="ba-item" data-area="back"><span class="rc-num">06</span><div class="rc-area"><span>Back</span></div><div class="rc-desc">The back is often forgotten, yet it's where elegance shows most clearly in how you carry yourself.</div></li><li class="ba-item" data-area="jawneck"><span class="rc-num">07</span><div class="rc-area"><span>Jaw &amp; Neck</span></div><div class="rc-desc">From the jaw to the neck: seen every day, yet often skipped in skincare. (Subject to individual assessment at consultation.)</div></li><li class="ba-item" data-area="face"><span class="rc-num">08</span><div class="rc-area"><span>Facial Hydration · Glow</span></div><div class="rc-desc">LIGHT facial care | AirMist™ airflow misting × Precision Formula: a fine mist, care for the whole face, a clear and light feel. (Subject to individual assessment at consultation.)</div></li></ol>
 </div>
 </div>
 </div>
@@ -749,6 +677,28 @@ const io = new IntersectionObserver(entries => {
 }, {threshold:0.07});
 els.forEach(el => io.observe(el));
 
+</script>
+<script>
+(function(){
+  document.documentElement.classList.add('ba-js');
+  var box=document.getElementById('bodyAreas'); if(!box) return;
+  box.classList.add('live');
+  var btns=[].slice.call(box.querySelectorAll('button[data-area]'));
+  var regs=[].slice.call(box.querySelectorAll('.ba-rg'));
+  var items=[].slice.call(box.querySelectorAll('.ba-item'));
+  function set(k){
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-area')===k?'true':'false')});
+    regs.forEach(function(r){r.classList.toggle('on',r.getAttribute('data-area')===k)});
+    items.forEach(function(i){i.classList.toggle('on',i.getAttribute('data-area')===k)});
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.getAttribute('data-area'))})});
+  regs.forEach(function(r){r.addEventListener('click',function(){set(r.getAttribute('data-area'))})});
+  if(window.matchMedia&&window.matchMedia('(hover:hover)').matches){
+    btns.forEach(function(b){b.addEventListener('mouseenter',function(){set(b.getAttribute('data-area'))})});
+    regs.forEach(function(r){r.addEventListener('mouseenter',function(){set(r.getAttribute('data-area'))})});
+  }
+  set('abdomen');
+})();
 </script>
 </body>
 </html>
