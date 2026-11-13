@@ -448,6 +448,11 @@ svg .fx.on{opacity:1}
 .hc-d{font-size:14px;line-height:1.9}
 .hc-b em{font-style:normal;font-size:12.5px;color:var(--ink-lt)}
 .hc-b i{margin-top:auto;padding-top:8px;font-style:normal;font-size:13.5px;color:var(--rose)}
+.hub-wide{display:grid;grid-template-columns:150px 1fr;gap:0;margin-top:22px;background:var(--white);border:1px solid var(--rose-pale);text-decoration:none;color:var(--ink-mid);transition:border-color .3s,transform .3s;box-shadow:0 22px 46px -36px rgba(139,80,96,.5)}
+.hub-wide:hover{border-color:var(--rose);transform:translateY(-3px)}
+.hub-wide img{display:block;width:100%;height:100%;min-height:0;max-height:200px;object-fit:cover;object-position:50% 38%}
+.hub-wide .hc-b{padding:22px 26px 20px}
+@media(max-width:600px){.hub-wide{grid-template-columns:96px 1fr}.hub-wide .hc-b{padding:16px 16px 14px}}
 .hub-how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
 .hub-how>div{padding:22px;background:var(--white);border:1px solid var(--rose-pale)}
 .hub-how b{display:block;margin-bottom:6px;font-weight:400;font-size:16px;color:var(--rose);letter-spacing:.05em}
@@ -542,7 +547,7 @@ body.en .hub-how b span,body.en .hub-how>div>span{display:inline}
 <article class="ep reveal" id="ep1">
   <div class="ep-v"><video id="v1" controls playsinline preload="none" poster="media/body-fat-ep1.jpg" aria-label="身體知識｜脂肪的一生　第 1 集：認識這位主角"><source src="media/body-fat-ep1.mp4" type="video/mp4"></video></div>
   <div class="ep-b">
-    <div class="ep-k">第 1 集<span>約 0:47</span></div>
+    <div class="ep-k">第 1 集<span>約 0:57</span></div>
     <h2 class="ep-t">認識這位主角</h2>
     <ul class="ep-pts"><li>脂肪的長相很簡單：中間一個甘油，旁邊連著三條脂肪酸，合起來叫三酸甘油酯。<a class="cite" href="#r1-1">[1]</a></li><li>身體裡存起來的脂肪，大部分都是這個樣子。<a class="cite" href="#r1-1">[1]</a><a class="cite" href="#r1-2">[2]</a><a class="cite" href="#r1-3">[3]</a></li><li>能量主要就藏在那三條脂肪酸裡。<a class="cite" href="#r1-4">[4]</a></li></ul>
     <details class="rbox" open><summary><span class="rbox-h rb-l">研究依據與出處</span></summary><ul><li id="r1-1"><span class="rn">[1]</span>OpenStax. <i>Anatomy and Physiology 2e</i>, §2.5 Organic Compounds Essential to Human Functioning. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/2-5-organic-compounds-essential-to-human-functioning" target="_blank" rel="noopener noreferrer">openstax.org</a></li><li id="r1-2"><span class="rn">[2]</span>Zechner R, Kienesberger PC, Haemmerle G, Zimmermann R, Lass A. Adipose triglyceride lipase and the lipolytic catabolism of cellular fat stores. <i>J Lipid Res</i>. 2009;50:3–21. <a href="https://doi.org/10.1194/jlr.r800031-jlr200" target="_blank" rel="noopener noreferrer">doi:10.1194/jlr.r800031-jlr200</a></li><li id="r1-3"><span class="rn">[3]</span>Zechner R, Zimmermann R, Eichmann TO, Kohlwein SD, Haemmerle G, Lass A. FAT SIGNALS—lipases and lipolysis in lipid metabolism and signaling. <i>Cell Metab</i>. 2012;15:279–291. <a href="https://doi.org/10.1016/j.cmet.2011.12.018" target="_blank" rel="noopener noreferrer">doi:10.1016/j.cmet.2011.12.018</a></li><li id="r1-4"><span class="rn">[4]</span>OpenStax. <i>Anatomy and Physiology 2e</i>, §24.3 Lipid Metabolism. <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/24-3-lipid-metabolism" target="_blank" rel="noopener noreferrer">openstax.org</a></li></ul></details>
