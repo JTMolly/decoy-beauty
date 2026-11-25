@@ -35,6 +35,26 @@
     "privacy.html": {
       "en": true,
       "zh-cn": true
+    },
+    "philosophy.html": {
+      "en": true,
+      "zh-cn": false
+    },
+    "body.html": {
+      "en": true,
+      "zh-cn": false
+    },
+    "body-01.html": {
+      "en": false,
+      "zh-cn": false
+    },
+    "body-02.html": {
+      "en": false,
+      "zh-cn": false
+    },
+    "body-03.html": {
+      "en": false,
+      "zh-cn": false
     }
   },
   "meta_en": {
@@ -93,6 +113,18 @@
     "privacy.html": {
       "title": "Decode Card Privacy Notice | Decoy",
       "description": "What personal data Decoy collects when you claim a Decode Card, how it is used, and your rights."
+    },
+    "philosophy.html": {
+      "title": "Beauty, On Your Terms | Decoy’s Philosophy of Beauty and Skincare | DECOY",
+      "description": "Decoy Lab · Skincare Lab 00: Beauty, on your terms. Online, we explain the science and the knowledge clearly. In store, we want you to feel understood, and cared for.",
+      "og:title": "Beauty, On Your Terms | Decoy’s Philosophy of Beauty and Skincare | DECOY",
+      "og:description": "Online, we explain the science and the knowledge clearly. In store, we want you to feel understood, and cared for."
+    },
+    "body.html": {
+      "title": "Decoy Lab · Skincare Lab · Body Series | DECOY",
+      "description": "Decoy Lab · Skincare Lab · Body Series: from the bones and facial muscles to fascia, get to know the house of the body one layer at a time. Every article comes with its research sources and simple things you can do at home.",
+      "og:title": "Decoy Lab · Skincare Lab · Body Series | DECOY",
+      "og:description": "Get to know the house of the body one layer at a time: three long reads with interactive diagrams and research sources."
     }
   },
   "hold": [],
