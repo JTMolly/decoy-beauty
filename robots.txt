@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://decoy-beauty.com/sitemap.xml
