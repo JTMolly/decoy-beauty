@@ -147,6 +147,10 @@ nav{
 }
 .line-note.store{font-family:inherit;font-size:13px;letter-spacing:0.04em;line-height:1.7;margin-top:6px}
 .line-note.store.first{margin-top:18px}
+.line-note.store.first{overflow:hidden}
+.tel-sep{visibility:hidden}
+.tel{position:relative;white-space:nowrap}
+.tel::before{content:"·\00a0";position:absolute;right:100%}
 
 /* 或者 email */
 .or-divider{
@@ -444,8 +448,8 @@ footer{background:var(--warm);padding:36px 0 22px;border-top:1px solid var(--lin
         </a>
         <div class="line-note" data-zh>@decoy · 週一至週六 11:00–19:00 有人回覆</div>
         <div class="line-note" data-en style="display:none">@decoy · Replies Mon–Sat 11:00–19:00</div>
-        <div class="line-note store first" data-zh>門市 · 臺北市中山區復興北路 178 號 4 樓之 6 · <span style="white-space:nowrap">02-2964-1453</span></div>
-        <div class="line-note store first" data-en style="display:none">Store · 4F-6, No. 178, Fuxing N. Rd., Zhongshan Dist., Taipei · <span style="white-space:nowrap">02-2964-1453</span></div>
+        <div class="line-note store first" data-zh>門市 · 臺北市中山區復興北路 178 號 4 樓之 6&nbsp;<span class="tel-sep">·</span> <span class="tel">02-2964-1453</span></div>
+        <div class="line-note store first" data-en style="display:none">Store · 4F-6, No. 178, Fuxing N. Rd., Zhongshan Dist., Taipei&nbsp;<span class="tel-sep">·</span> <span class="tel">02-2964-1453</span></div>
         <div class="line-note store" data-zh>週一至週日 11:00–19:00 · 僅限預約制</div>
         <div class="line-note store" data-en style="display:none">Mon–Sun 11:00–19:00 · By appointment only</div>
       </div>
